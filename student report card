@@ -1,0 +1,106 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+    string rollNumber;
+
+public:
+    void setPersonData(string n, string roll) {
+        name = n;
+        rollNumber = roll;
+    }
+    virtual void display() {
+        cout << "Name: " << name << endl;
+        cout << "Roll Number: " << rollNumber << endl;
+    }
+};
+class Student : public Person {
+protected:
+    float marks[5];
+    float total = 0, percentage;
+
+public:
+    void setStudentData() {
+        string subjects[5] = {"Maths", "Physics", "Chemistry", "English", "Computer"};
+        cout << "\nEnter marks out of 100:\n";
+        for (int i = 0; i < 5; i++) {
+            cout << subjects[i] << ": ";
+            cin >> marks[i];
+            total += marks[i];
+        }
+        percentage = total / 5.0;
+    }
+
+    float getPercentage() {
+        return percentage;
+    }
+
+    float getTotal() {
+        return total;
+    }
+
+    float* getMarks() {
+        return marks;
+    }
+    void display() override {
+        cout << "Student Name: " << name << endl;
+        cout << "Roll Number: " << rollNumber << endl;
+    }
+};
+class ReportCard : public Student {
+private:
+    char grade;
+
+    char calculateGrade() {
+        if (percentage >= 90) return 'A';
+        else if (percentage >= 80) return 'B';
+        else if (percentage >= 70) return 'C';
+        else if (percentage >= 60) return 'D';
+        return 'F';
+    }
+
+public:
+    void generateReport() {
+        grade = calculateGrade();
+    }
+
+    void display() override {
+        Student::display();
+        cout << "---------------------------------------\n";
+        cout << left << setw(15) << "Subject" << "Marks\n";
+        cout << "---------------------------------------\n";
+        string subjects[5] = {"Maths", "Physics", "Chemistry", "English", "Computer"};
+        
+        for (int i = 0; i < 5; i++) {
+            cout << left << setw(15) << subjects[i] << marks[i] << endl;
+        }
+        cout << "---------------------------------------\n";
+        cout << "Total Marks: " << total << "/500\n";
+        cout << "Percentage: " << percentage << "%\n";
+        cout << "Grade: " << grade << endl;
+    }
+};
+
+int main() {
+    ReportCard student;
+
+    string name, roll;
+    cout << "Enter Student Name: ";
+    cin>>name;
+    cout << "Enter Roll Number: ";
+    cin>>roll;
+
+    student.setPersonData(name, roll);
+    student.setStudentData();
+    student.generateReport();
+
+    cout << "\n\n----------- REPORT CARD -----------\n";
+    student.display();
+    cout << "-----------------------------------\n";
+
+    return 0;
+}
